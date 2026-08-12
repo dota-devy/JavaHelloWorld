@@ -1,46 +1,19 @@
-# Maven build output
-/helloworld/target/
-**/target/
-
-# Local Maven wrapper files generated during execution
-/helloworld/apache-maven-3.9.8/
-/helloworld/apache-maven-3.9.8-bin.zip
-
-# Maven local repository and wrapper distribution caches
-/.m2/
-**/.m2/
-
-# Eclipse, IntelliJ, VS Code, and system files
-/.idea/
+# VS Code / IDE files
+.vscode/
+.idea/
 *.iml
-*.ipr
-*.iws
-/.vscode/
 
-# OS generated files
+# Java / Maven build output
+**/target/
+**/out/
+**/build/
+**/*.class
+**/*.log
+
+# Local Maven installation artifacts used only for convenience
+**/apache-maven-*/
+**/apache-maven-*-bin.zip
+
+# OS files
 .DS_Store
 Thumbs.db
-
-# Log files
-*.log
-
-# Temporary files
-*.tmp
-*.temp
-*.bak
-*.swp
-*~
-
-# Java class files
-*.class
-
-# Package files
-*.jar
-*.war
-*.ear
-
-# JetBrains project files
-out/
-
-# Misc
-.localhistory/
