@@ -1,0 +1,18 @@
+#!/bin/sh
+# Cross-platform pre-commit hook (Unix)
+set -e
+REPO_ROOT=$(git rev-parse --show-toplevel)
+if [ -x "$REPO_ROOT/mvnw" ]; then
+  MVNW="$REPO_ROOT/mvnw"
+else
+  MVNW="mvn"
+fi
+# Apply formatter
+echo "Running Spotless formatter..."
+"$MVNW" com.diffplug.spotless:spotless-maven-plugin:2.38.0:apply
+# Run checkstyle
+echo "Running Checkstyle..."
+"$MVNW" verify -q
+
+echo "Pre-commit checks passed."
+exit 0
