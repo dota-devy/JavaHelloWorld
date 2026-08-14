@@ -109,6 +109,15 @@
                   <includes>pre-commit</includes>
                   <outputDirectory>${project.basedir}/../.githooks</outputDirectory>
                 </artifactItem>
+                <artifactItem>
+                  <groupId>com.example</groupId>
+                  <artifactId>style-config</artifactId>
+                  <version>1.0.0</version>
+                  <type>jar</type>
+                  <overWrite>true</overWrite>
+                  <includes>.editorconfig</includes>
+                  <outputDirectory>${project.basedir}/..</outputDirectory>
+                </artifactItem>
               </artifactItems>
             </configuration>
           </execution>
