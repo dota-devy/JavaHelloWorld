@@ -106,7 +106,7 @@
                   <version>1.0.0</version>
                   <type>jar</type>
                   <overWrite>true</overWrite>
-                  <includes>pre-commit</includes>
+                  <includes>pre-commit,pre-commit.d/00-style-config</includes>
                   <outputDirectory>${project.basedir}/../.githooks</outputDirectory>
                 </artifactItem>
                 <artifactItem>
@@ -162,6 +162,7 @@
             <configuration>
               <target>
                 <chmod file="${project.basedir}/../.githooks/pre-commit" perm="ugo+rx"/>
+                <chmod dir="${project.basedir}/../.githooks/pre-commit.d" perm="ugo+rx" includes="*"/>
               </target>
             </configuration>
           </execution>
