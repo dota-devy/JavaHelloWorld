@@ -2,6 +2,7 @@
 .vscode/
 .idea/
 *.iml
+.editorconfig
 
 # Java / Maven build output
 **/target/
