@@ -100,7 +100,60 @@
                   <includes>eclipse-formatter.xml</includes>
                   <outputDirectory>${project.build.directory}/spotless</outputDirectory>
                 </artifactItem>
+                <artifactItem>
+                  <groupId>com.example</groupId>
+                  <artifactId>style-config</artifactId>
+                  <version>1.0.0</version>
+                  <type>jar</type>
+                  <overWrite>true</overWrite>
+                  <includes>pre-commit</includes>
+                  <outputDirectory>${project.basedir}/../.githooks</outputDirectory>
+                </artifactItem>
               </artifactItems>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>configure-git-hooks</id>
+            <phase>initialize</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>git</executable>
+              <workingDirectory>${project.basedir}/..</workingDirectory>
+              <arguments>
+                <argument>config</argument>
+                <argument>core.hooksPath</argument>
+                <argument>.githooks</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>make-hook-executable</id>
+            <phase>initialize</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <chmod file="${project.basedir}/../.githooks/pre-commit" perm="ugo+rx"/>
+              </target>
             </configuration>
           </execution>
         </executions>
