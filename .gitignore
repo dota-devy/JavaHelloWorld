@@ -3,6 +3,8 @@
 .idea/
 *.iml
 .editorconfig
+.githooks/
+
 
 # Java / Maven build output
 **/target/
