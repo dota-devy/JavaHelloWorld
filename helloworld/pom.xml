@@ -98,7 +98,7 @@
                   <type>jar</type>
                   <overWrite>true</overWrite>
                   <includes>eclipse-formatter.xml</includes>
-                  <outputDirectory>${project.build.directory}/spotless</outputDirectory>
+                  <outputDirectory>${project.basedir}/../.vscode</outputDirectory>
                 </artifactItem>
                 <artifactItem>
                   <groupId>com.example</groupId>
@@ -176,7 +176,7 @@
         <configuration>
           <java>
             <eclipse>
-              <file>${project.build.directory}/spotless/eclipse-formatter.xml</file>
+              <file>${project.basedir}/../.vscode/eclipse-formatter.xml</file>
             </eclipse>
           </java>
           <includes>
