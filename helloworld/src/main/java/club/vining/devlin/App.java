@@ -1,8 +1,8 @@
 package club.vining.devlin;
 
 /**
- * Hello world! 
- * A ritual exercise for learning a new programming language
+ * Hello world!
+ * Testing the build system and project structure
  * 
  * @copyright 2026 Devlin Vining
  */
