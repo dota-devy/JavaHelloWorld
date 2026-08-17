@@ -1,0 +1,4 @@
+# Force script files to always use LF line endings
+helloworld/mvnw text eol=lf
+.githooks/pre-commit text eol=lf
+.githooks/pre-commit.d/* text eol=lf
